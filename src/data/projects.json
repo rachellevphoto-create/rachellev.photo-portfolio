@@ -506,5 +506,16 @@
       "images/1699.jpg",
       "images/1725.jpg"
     ]
+  },
+  {
+    "slug": "first-light",
+    "title": "First Light",
+    "title_he": "אור ראשון",
+    "category": "Newborn",
+    "category_he": "ניובורן",
+    "description": "A tender low-key study of a newborn held in gentle hands. Soft rim light traces tiny fingers and a delicate profile against deep darkness, capturing life's quietest beginning.",
+    "description_he": "מחקר עדין בתאורה נמוכה של תינוק שזה עתה נולד, נח בין ידיים אוהבות. אור רך משרטט אצבעות זעירות ופרופיל עדין מתוך חשכה עמוקה, ולוכד את ההתחלה השקטה ביותר של החיים.",
+    "coverImage": "images/newborn01.jpg",
+    "images": []
   }
 ]
