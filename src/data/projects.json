@@ -517,5 +517,20 @@
     "description_he": "מחקר עדין בתאורה נמוכה של תינוק שזה עתה נולד, נח בין ידיים אוהבות. אור רך משרטט אצבעות זעירות ופרופיל עדין מתוך חשכה עמוקה, ולוכד את ההתחלה השקטה ביותר של החיים.",
     "coverImage": "images/newborn01.jpg",
     "images": []
+  },
+  {
+    "slug": "sunset-shore",
+    "title": "Sunset Shore",
+    "title_he": "חוף בשקיעה",
+    "category": "Kids",
+    "category_he": "ילדים",
+    "description": "A barefoot evening by the sea, with splashing waves and golden light. Joy, freedom and calm at the end of a summer day.",
+    "description_he": "ערב יחף על שפת הים, בין התזות גלים לאור זהוב. שמחה, חופש ושלווה בסוף יום של קיץ.",
+    "coverImage": "images/shore03.jpg",
+    "images": [
+      "images/shore01.jpg",
+      "images/shore04.jpg",
+      "images/shore02.jpg"
+    ]
   }
 ]
