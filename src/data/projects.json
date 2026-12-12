@@ -532,5 +532,37 @@
       "images/shore04.jpg",
       "images/shore02.jpg"
     ]
+  },
+  {
+    "slug": "we-love-the-torah",
+    "title": "We Love the Torah",
+    "title_he": "אנחנו אוהבים את התורה",
+    "category": "Kids",
+    "category_he": "ילדים",
+    "description": "Twin brothers hold a small Torah scroll close, laughing and jumping among the walls of an ancient fortress. A joyful, sun-soaked celebration of family and love for the Torah.",
+    "description_he": "אחים תאומים מחבקים ספר תורה קטן, צוחקים וקופצים בין החומות של מצודה עתיקה. חגיגה שמחה ושטופת שמש של משפחה ואהבת התורה.",
+    "coverImage": "images/2715.jpg",
+    "images": [
+      "images/2055.jpg",
+      "images/2082.jpg",
+      "images/2116.jpg",
+      "images/2161.jpg",
+      "images/2252.jpg",
+      "images/2282.jpg",
+      "images/2522.jpg",
+      "images/2572.jpg",
+      "images/2613.jpg",
+      "images/2622.jpg",
+      "images/2775.jpg",
+      "images/2845.jpg",
+      "images/2916.jpg",
+      "images/2938.jpg",
+      "images/2951.jpg",
+      "images/2986.jpg",
+      "images/3061.jpg",
+      "images/3376.jpg",
+      "images/3413.jpg",
+      "images/3454.jpg"
+    ]
   }
 ]
