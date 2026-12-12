@@ -564,5 +564,35 @@
       "images/3413.jpg",
       "images/3454.jpg"
     ]
+  },
+  {
+    "slug": "golden-evening",
+    "title": "Golden Evening",
+    "title_he": "ערב של זהב",
+    "category": "Bat Mitzvah",
+    "category_he": "בת מצווה",
+    "description": "An outdoor series that follows the light from a golden afternoon into the quiet of night. Flower crowns on a sunlit road, red roses on warm stone, and a lantern glowing against an old wall — a celebration of blooming into a new chapter.",
+    "description_he": "סדרה בחוץ שעוקבת אחרי האור, מאחר צהריים מוזהב אל תוך השקט של הלילה. זרי פרחים על דרך שטופת שמש, ורדים אדומים על אבן חמה, ופנס שמאיר מול קיר עתיק — חגיגה של פריחה אל פרק חדש.",
+    "coverImage": "images/ge02.jpg",
+    "images": [
+      "images/ge01.jpg",
+      "images/ge03.jpg",
+      "images/ge04.jpg",
+      "images/ge05.jpg",
+      "images/ge06.jpg",
+      "images/ge07.jpg",
+      "images/ge08.jpg",
+      "images/ge09.jpg",
+      "images/ge10.jpg",
+      "images/ge14.jpg",
+      "images/ge11.jpg",
+      "images/ge12.jpg",
+      "images/ge13.jpg",
+      "images/ge15.jpg",
+      "images/ge16.jpg",
+      "images/ge18.jpg",
+      "images/ge17.jpg",
+      "images/ge19.jpg"
+    ]
   }
 ]
