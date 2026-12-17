@@ -7,7 +7,8 @@
       "contact": "Contact",
       "brand": "Racheli Lev Photography",
       "services": "Services",
-      "menu": "Menu"
+      "menu": "Menu",
+      "evotoCourse": "Evoto course"
     },
     "gallery": {
       "title": "Gallery",
@@ -147,7 +148,8 @@
       "contact": "צור קשר",
       "brand": "רחלי לב צילום",
       "services": "שירותים",
-      "menu": "תפריט"
+      "menu": "תפריט",
+      "evotoCourse": "לקורס Evoto"
     },
     "gallery": {
       "title": "גלריה",

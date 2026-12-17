@@ -28,6 +28,10 @@ export default function Navbar() {
     { to: '/contact', label: t.nav.contact },
   ];
 
+  // Evoto course landing page: a static file in public/evoto-course, not a React route.
+  const evotoHref = `${import.meta.env.BASE_URL}evoto-course/`;
+  const arrow = lang === 'he' ? '←' : '→';
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -63,6 +67,15 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={evotoHref}
+                className="inline-flex items-center gap-1.5 rounded-full bg-coral px-4 py-1.5 text-sm font-medium tracking-widest text-white transition-colors hover:bg-coral-light"
+              >
+                {t.nav.evotoCourse}
+                <span aria-hidden="true">{arrow}</span>
+              </a>
+            </li>
           </ul>
 
           <button
@@ -107,6 +120,12 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+          <li>
+            <a href={evotoHref} className="flex items-center gap-2 py-3 text-base font-medium tracking-widest text-coral">
+              {t.nav.evotoCourse}
+              <span aria-hidden="true">{arrow}</span>
+            </a>
+          </li>
         </ul>
       )}
     </header>
