@@ -554,11 +554,12 @@ link('.buy-link',BUY_URL);link('.grad-link',GRAD_URL||BUY_URL);
 $('lead').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
   var d=new FormData(f);d.append('_subject','פנייה חדשה מדף הנחיתה של קורס Evoto');d.append('_template','table');d.append('_captcha','false');
-  var btn=f.querySelector('button'),msg=$('lead-msg');btn.disabled=true;btn.textContent='שולחת...';
+  var btn=f.querySelector('button'),msg=$('lead-msg');btn.disabled=true;btn.textContent='בשליחה...';
   fetch(LEAD_URL,{method:'POST',body:d,headers:{'Accept':'application/json'}})
-  .then(function(r){if(!r.ok)throw 0;
-    f.querySelectorAll('input,button').forEach(function(x){x.disabled=true});
-    btn.textContent='נשלח!';msg.textContent='תודה! נחזור אליכן בהקדם :)';msg.style.display='block'})
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(j){if(!j||String(j.success)!=='true')throw 0;
+    f.reset();btn.disabled=false;btn.textContent='תחזרו אליי';
+    msg.textContent='תודה! נחזור אליכן בהקדם :)';msg.style.display='block'})
   .catch(function(){btn.disabled=false;btn.textContent='תחזרו אליי';
     msg.textContent='משהו לא עבד. אפשר לכתוב לי ישר למייל.';msg.style.display='block'})});
 
