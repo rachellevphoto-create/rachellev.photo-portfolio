@@ -218,6 +218,20 @@ footer .me{display:flex;align-items:center;gap:18px;font-size:15px;color:var(--m
 footer .me img{height:64px;width:auto}
 footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.2em;color:var(--ink2)}
 
+/* bank transfer popup */
+.pay{width:min(520px,calc(100% - 32px));border:0;border-radius:10px;padding:0;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pay::backdrop{background:rgba(25,25,20,.6)}
+.pay .top{background:var(--red);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pay .top h3{margin:0;font-size:24px;font-weight:900}
+.pay .x{background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0 4px}
+.pay .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:14px}
+.pay p{margin:0}
+.pay .sum{font-size:20px}.pay .sum .num{font-size:34px;color:var(--red)}
+.pay dl{margin:0;background:var(--soft);border-radius:6px;padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.pay dt{color:var(--muted)}.pay dd{margin:0;font-weight:700}
+.pay .note{border-right:5px solid var(--lime);background:#f7f8df;padding:10px 14px;border-radius:4px;font-weight:600}
+.pay .btn{align-self:center}
+
 /* sticky mobile buy bar */
 .mbar{display:none}
 
@@ -408,10 +422,10 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
     <div><span class="num" id="cd-s">0</span><small>שניות</small></div>
   </div>
   <div class="price-cta">
-    <a class="btn big pulse buy-link rv" href="#buy">לרכישה תלחצו כאן</a>
+    <a class="btn big pulse buy-link rv" href="#buy">לרכישה לחצו כאן</a>
   </div>
 
-  <p class="fine rv">אחרי התשלום מקבלים במייל קישור להורדה. פותחים את הקובץ "מתחילים כאן", והקורס נפתח בדפדפן.</p>
+  <p class="fine rv">אחרי התשלום יישלח למייל קישור להורדה. יש לפתוח את הקובץ "מתחילים כאן".</p>
 </div></section>
 
 <!-- ===== תחזרו אליי ===== -->
@@ -440,6 +454,23 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
   <div class="school"><span>מסלולי צילום מקצועי // קורסים פרונטליים ודיגיטליים</span><span class="stripes" aria-hidden="true"><i></i><i></i></span></div>
 </div></footer>
 
+<dialog class="pay" id="pay" aria-labelledby="pay-title">
+  <div class="top"><h3 id="pay-title">תשלום בהעברה בנקאית</h3><button class="x" type="button" aria-label="סגירה" data-close>×</button></div>
+  <div class="in">
+    <p class="sum">סכום לתשלום: <span class="num" id="pay-sum"></span> ₪</p>
+    <p>ניתן לבצע העברה בנקאית לחשבון:</p>
+    <dl>
+      <dt>בנק</dt><dd id="bank-name"></dd>
+      <dt>סניף</dt><dd id="bank-branch"></dd>
+      <dt>מספר חשבון</dt><dd id="bank-account"></dd>
+      <dt>על שם</dt><dd id="bank-holder"></dd>
+    </dl>
+    <p class="note">חשוב לכתוב בהערה את השם המלא</p>
+    <p>אחרי ההעברה יש לשלוח צילום מסך <a href="mailto:rl.hayasmin20636@gmail.com">למייל</a>, ומייד תקבלו את הקורס אליכן!</p>
+    <button class="btn" type="button" data-close>הבנתי</button>
+  </div>
+</dialog>
+
 <div class="mbar" id="mbar"><b>מחיר השקה: <span class="num" id="m-price"></span> ₪</b><a class="btn buy-link" href="#buy">לרכישה</a></div>
 
 <script>
@@ -447,6 +478,7 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
 var BUY_URL   = '';  // קישור לדף התשלום. כל עוד ריק, הכפתורים מובילים לחלק של המחיר.
 var GRAD_URL  = '';  // קישור לתשלום במחיר בוגרות אקוורל
 var LEAD_URL  = 'https://formsubmit.co/ajax/rl.hayasmin20636@gmail.com';  // הטופס "תחזרו אליי" נשלח למייל הזה (FormSubmit)
+var BANK = {name:'הפועלים - 12', branch:'766', account:'273727', holder:'רחל לב'};  // פרטי החשבון להעברה בנקאית. כל עוד BUY_URL ריק, כפתורי הרכישה פותחים חלון עם הפרטים האלה.
 var LAUNCH_END = ''; // סוף שבוע ההשקה, למשל '2026-12-20T23:59'. כשיש תאריך – מופיע שעון ספירה לאחור.
 
 var PRICE = {base:890, launch:690, grad:590, gradLaunch:490};
@@ -549,6 +581,14 @@ $('m-price').textContent=PRICE.launch;
 /* links */
 function link(sel,url){if(url)document.querySelectorAll(sel).forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener'})}
 link('.buy-link',BUY_URL);link('.grad-link',GRAD_URL||BUY_URL);
+
+/* no payment link yet: buy buttons open the bank transfer popup */
+if(!BUY_URL){var pay=$('pay');
+  $('pay-sum').textContent=PRICE.launch;
+  ['name','branch','account','holder'].forEach(function(k){$('bank-'+k).textContent=BANK[k]||'—'});
+  document.querySelectorAll('.buy-link').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pay.showModal()})});
+  pay.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){pay.close()})});
+  pay.addEventListener('click',function(e){if(e.target===pay)pay.close()})}
 
 /* lead form */
 $('lead').addEventListener('submit',function(e){
