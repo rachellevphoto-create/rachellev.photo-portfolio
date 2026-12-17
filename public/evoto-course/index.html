@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#191914;--ink2:#3d3d38;--muted:#5e5e58;--line:#d9d9d3;--soft:#f6f6f2;--lime:#cfd632;--lime2:#c4db1c;--red:#e7284d;--red-dark:#b8173a;--blue:#114962}
+:root{--ink:#191914;--ink2:#3d3d38;--muted:#5e5e58;--line:#d9d9d3;--soft:#f6f6f2;--lime:#cfd632;--lime2:#c4db1c;--red:#e7284d;--red-dark:#b8173a;--blue:#114962;--tint:#efefe6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
 body{margin:0;background:#fff;color:var(--ink);font-family:Heebo,Arial,sans-serif;font-size:18px;line-height:1.65;overflow-x:clip}
@@ -46,9 +46,9 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px;box-shadow:0 4px 0 var
 .progress{position:absolute;bottom:-1px;right:0;height:3px;width:0;background:var(--lime)}
 
 /* hero */
-.hero{background:var(--red);color:#fff;overflow:hidden;padding:0 0 90px}
-.giant{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17vw;line-height:.8;letter-spacing:.04em;color:rgba(0,0,0,.13);white-space:nowrap;direction:ltr;margin:0 0 -3vw;padding-top:1.5vw;will-change:transform;user-select:none}
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;position:relative}
+.hero{position:relative;background:var(--red);color:#fff;overflow:hidden;padding:9vw 0px}
+.giant{position:absolute;top:0;left:0;z-index:0;pointer-events:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:25vw;line-height:.8;letter-spacing:.04em;color:rgba(0,0,0,.13);white-space:nowrap;direction:ltr;margin:0;padding-top:1.5vw;will-change:transform;user-select:none}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;position:relative;z-index:1}
 .hero-txt{flex:1 1 440px;display:flex;flex-direction:column;gap:20px}
 .kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;letter-spacing:.3em}
 .hero h1{margin:0;font-weight:900;font-size:68px;line-height:1.02}
@@ -151,7 +151,9 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px;box-shadow:0 4px 0 var
 .who-list svg{flex:0 0 auto}
 
 /* teacher */
-.teacher-sec{background:var(--soft)}
+.teacher-sec{background:var(--tint)}
+.tint{background:var(--tint)}
+.quote{background:var(--tint)}
 .teacher{display:grid;grid-template-columns:320px 1fr;gap:50px;align-items:center}
 .teacher-logo{background:#fff;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:40px;box-shadow:0 20px 50px rgba(0,0,0,.08);border:6px solid var(--lime)}
 .teacher small{font-size:14px;letter-spacing:.3em;color:var(--red);font-weight:700}
@@ -172,6 +174,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px;box-shadow:0 4px 0 var
 .bonus.solid{min-height:360px;background:var(--blue);align-items:center;padding-top:80px}
 .bonus.solid .tag{top:30px}
 .bonus.solid .band{background:transparent;color:#fff}
+.bonus.solid:last-child{background:var(--ink)}
 .bonus.solid .band .big{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:110px;line-height:1;color:var(--lime)}
 
 /* statement */
@@ -195,7 +198,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px;box-shadow:0 4px 0 var
 /* price */
 .price-head{background:var(--blue);color:#fff;padding:34px 0;text-align:center}
 .price-head h2{font-size:52px}
-.price-sec{padding:60px 0 90px;text-align:center;background:var(--soft)}
+.price-sec{padding:60px 0 90px;text-align:center;background:var(--tint)}
 .lead-in{font-size:24px;font-weight:800;margin:0 0 20px}
 .receipt{max-width:760px;margin:10px auto 50px}
 .receipt .incl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:none;font-size:17px}
@@ -326,7 +329,6 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
   body{font-size:17px}
   .pad{padding:64px 0}
   h2{font-size:34px}
-  .hero{padding-bottom:70px}
   .hero h1{font-size:44px}
   .hero p{font-size:19px}
   .hero-badge{right:8px}
@@ -367,7 +369,7 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
 <main>
 <!-- ===== פתיחה ===== -->
 <section class="hero">
-  <div class="giant" id="giant" aria-hidden="true">EVOTO&nbsp;EVOTO</div>
+  <div class="giant" id="giant" aria-hidden="true">EVOTO</div>
   <div class="wrap">
     <div class="hero-txt">
       <div class="kicker rv"><span class="stripes" aria-hidden="true"><i></i><i></i></span>הקורס המלא · אקוורל</div>
@@ -414,7 +416,7 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
 </div></section>
 
 <!-- ===== גלריה ===== -->
-<section class="pad" style="padding-top:0"><div class="wrap">
+<section class="pad tint"><div class="wrap">
   <h2 class="center rv">ככה זה נראה</h2>
   <p class="sub center rv">עובדים על תמונות אמיתיות: ילדים, ניו בורן, חוץ וסטודיו.</p>
   <div class="gal" data-stagger>
