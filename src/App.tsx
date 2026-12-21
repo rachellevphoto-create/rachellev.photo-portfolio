@@ -12,6 +12,7 @@ const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Services = lazy(() => import('./pages/Services'));
+const PriceList = lazy(() => import('./pages/PriceList'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageLoader() {
@@ -34,6 +35,7 @@ function AnimatedRoutes() {
             <Route path="projects" element={<Home />} />
             <Route path="project/:slug" element={<ProjectDetail />} />
             <Route path="services" element={<Services />} />
+            <Route path="prices" element={<PriceList />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

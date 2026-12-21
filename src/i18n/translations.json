@@ -7,6 +7,7 @@
       "contact": "Contact",
       "brand": "Racheli Lev Photography",
       "services": "Services",
+      "prices": "Prices",
       "menu": "Menu"
     },
     "gallery": {
@@ -137,6 +138,49 @@
       "title": "Page not found",
       "text": "The page you are looking for does not exist.",
       "back": "Back to the gallery"
+    },
+    "prices": {
+      "subtitle": "Because some moments are too precious to keep only in memory",
+      "flagship": "Flagship package",
+      "packages": [
+        {
+          "name": "A Small Takeoff",
+          "items": [
+            "Up to 1 hour of shooting",
+            "One location",
+            "One look",
+            "10 edited photos",
+            "All photos in full quality"
+          ],
+          "album": "Quality album – for an extra fee"
+        },
+        {
+          "name": "Between the Clouds",
+          "items": [
+            "2–3 hours of shooting",
+            "Up to 3 locations",
+            "Up to 4 looks",
+            "30 edited photos",
+            "All photos in full quality"
+          ],
+          "album": "Includes a designed quality album"
+        },
+        {
+          "name": "Open Skies",
+          "items": [
+            "5–6 hours of shooting",
+            "3 outdoor locations + studio",
+            "Up to 6 looks",
+            "50 edited photos",
+            "All photos in full quality"
+          ],
+          "album": "Includes a designed quality album"
+        }
+      ],
+      "journeyTitle": "A Journey Across Continents",
+      "journeyText": "A photo experience made for families who love to travel, in Israel and abroad, and to let moments soar together.",
+      "quoteTop": "Personal",
+      "quoteBottom": "price quote"
     }
   },
   "he": {
@@ -147,6 +191,7 @@
       "contact": "צור קשר",
       "brand": "רחלי לב צילום",
       "services": "שירותים",
+      "prices": "מחירון",
       "menu": "תפריט"
     },
     "gallery": {
@@ -277,6 +322,49 @@
       "title": "העמוד לא נמצא",
       "text": "העמוד שחיפשתם לא קיים.",
       "back": "חזרה לגלריה"
+    },
+    "prices": {
+      "subtitle": "כי יש רגעים שלא כדאי להשאיר רק בזיכרון",
+      "flagship": "חבילת הדגל",
+      "packages": [
+        {
+          "name": "המראה בקטנה",
+          "items": [
+            "עד שעה של צילום",
+            "לוקיישן אחד",
+            "לוק אחד",
+            "10 תמונות מעובדות",
+            "כל התמונות באיכות מלאה"
+          ],
+          "album": "אלבום איכותי – בתוספת תשלום"
+        },
+        {
+          "name": "בין העננים",
+          "items": [
+            "2–3 שעות של צילום",
+            "עד 3 לוקיישנים",
+            "עד 4 לוקים",
+            "30 תמונות מעובדות",
+            "כל התמונות באיכות מלאה"
+          ],
+          "album": "כולל אלבום איכותי מעוצב"
+        },
+        {
+          "name": "שמיים פתוחים",
+          "items": [
+            "5–6 שעות של צילום",
+            "3 לוקיישנים חוץ + סטודיו",
+            "עד 6 לוקים",
+            "50 תמונות מעובדות",
+            "כל התמונות באיכות מלאה"
+          ],
+          "album": "כולל אלבום איכותי מעוצב"
+        }
+      ],
+      "journeyTitle": "מסע בין יבשות",
+      "journeyText": "חווית צילום מותאמת למשפחות שאוהבות לטייל בארץ ובחו\"ל, ולהמריא רגעים ביחד.",
+      "quoteTop": "הצעת מחיר",
+      "quoteBottom": "אישית"
     }
   }
 }
