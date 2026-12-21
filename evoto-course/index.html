@@ -324,7 +324,8 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px;box-shadow:0 4px 0 var
 .lead-form .row{display:flex;gap:14px;flex-wrap:wrap}
 .lead-form input[type=text],.lead-form input[type=tel],.lead-form input[type=email]{flex:1 1 220px;min-height:56px;font:inherit;font-size:18px;padding:0 16px;border:2px solid var(--line);border-radius:6px;transition:border .2s}
 .lead-form input[type=email]{text-align:right;flex:none}
-.lead-form input:focus{outline:none;border-color:var(--red)}
+.lead-form textarea{font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:6px;resize:vertical;min-height:120px;transition:border .2s}
+.lead-form input:focus,.lead-form textarea:focus{outline:none;border-color:var(--red)}
 .lead-form label{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink2)}
 .lead-form label input{width:20px;height:20px;accent-color:var(--red)}
 .lead-msg{display:none;text-align:center;font-weight:800;font-size:20px;color:var(--blue)}
@@ -477,7 +478,7 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
   <div>
     <small class="rv">מי אני?</small>
     <h2 class="rv">רחלי לב</h2>
-    <p class="rv"><b>צלמת – אומנית בנשמה :)</b> ומצד שני – <b>מתכנתת במקצוע!</b><br>להבין תוכנות עד היסוד שלהן – זה אחד הצדדים החזקים בי.</p>
+    <p class="rv"><b>צלמת – אומנית בנשמה :)</b> ומצד שני – <b>מתכנתת במקצוע!</b><br>להבין תוכנות עד היסוד שלהן – זה אחד הצדדים החזקים בי. (מה יותר חזק בי? התלבטות :)</p>
     <p class="rv">אני חוקרת את <b style="color:var(--red)">Evoto</b> כבר כמעט שנתיים – עוד לפני שצלמות חלמו להכיר אותה.</p>
     <p class="rv q">העברתי שיעורים פרטיים לצלמות שהסתבכו עם Evoto, ועשיתי להן סדר מחדש.<br>עכשיו הגיע הזמן שגם את תכירי את התוכנה עד הפרט הקטן ביותר, ותערכי מהר, מדויק ובביטחון.</p>
     <p class="rv">הקורס ניתן במסגרת <b>אקוורל – המכון הגבוה לאומנות חזותית</b>.</p>
@@ -529,7 +530,7 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
   <div class="beat rv"><p class="surprise">אז החלטתי לעשות<br>משהו קצת הזוי...</p></div>
 
   <div class="deal rv z">
-    <span class="launch-tag">מחיר מבצע מטורף!</span>
+    <span class="launch-tag">מחיר השקה</span>
     <div class="sale">רק <span class="num" id="p-launch"></span> ₪!!!<span class="burst" aria-hidden="true"><b><span class="num" id="p-off"></span>%</b><small>הנחה!</small></span></div>
     <p class="save"><span class="emo">😱</span> כן, קראת נכון. <b>חוסכת <span class="num" id="p-save"></span> ₪!</b> <span class="emo">🤩</span><br>ואחרי ההשקה, המחיר חוזר ל-<span data-p="base"></span> ₪.</p>
     <div class="countdown" id="countdown" hidden>
@@ -569,8 +570,9 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
       <input type="tel" name="phone" placeholder="טלפון (לא חובה)" aria-label="טלפון" dir="rtl">
     </div>
     <input type="email" name="email" placeholder="מייל" required aria-label="מייל" dir="ltr">
+    <textarea name="message" placeholder="רוצה לשאול משהו? כתבי כאן (לא חובה)" aria-label="הודעה" rows="4"></textarea>
     <button class="btn" type="submit">תחזרי אליי</button>
-    <p style="margin:0;font-size:14px;text-align:center">או כתבי לי למייל: <a href="mailto:rl.hayasmin20636@gmail.com">rl.hayasmin20636@gmail.com</a></p>
+    <p style="margin:0;font-size:14px;text-align:center">או כתבי לי למייל: <a href="mailto:aquarelletlub1@gmail.com">aquarelletlub1@gmail.com</a></p>
     <p class="lead-msg" id="lead-msg">תודה! אחזור אלייך בהקדם :)</p>
   </form>
 </div></section>
@@ -597,18 +599,18 @@ footer .school{display:flex;align-items:center;gap:14px;font-size:13px;letter-sp
       <dt>על שם</dt><dd id="bank-holder"></dd>
     </dl>
     <p class="note">חשוב לכתוב בהערה את השם המלא</p>
-    <p>אחרי ההעברה יש לשלוח צילום מסך <a href="mailto:rl.hayasmin20636@gmail.com">למייל</a>, והקורס בדרך אלייך!</p>
+    <p>אחרי ההעברה יש לשלוח צילום מסך <a href="mailto:aquarelletlub1@gmail.com">למייל</a>, והקורס בדרך אלייך!</p>
     <button class="btn" type="button" data-close>הבנתי</button>
   </div>
 </dialog>
 
-<div class="mbar" id="mbar"><b>מחיר מבצע מטורף! <span class="num" id="m-price"></span> ₪</b><a class="btn buy-link" href="#buy">לרכישה</a></div>
+<div class="mbar" id="mbar"><b>מחיר השקה: <span class="num" id="m-price"></span> ₪</b><a class="btn buy-link" href="#buy">לרכישה</a></div>
 
 <script>
 /* ===== לשנות כאן ===== */
 var BUY_URL   = '';  // קישור לדף התשלום. כל עוד ריק, הכפתורים מובילים לחלק של המחיר.
 var GRAD_URL  = '';  // קישור לתשלום במחיר בוגרות אקוורל
-var LEAD_URL  = 'https://formsubmit.co/ajax/rl.hayasmin20636@gmail.com';  // הטופס "תחזרו אליי" נשלח למייל הזה (FormSubmit)
+var LEAD_URL  = 'https://formsubmit.co/ajax/aquarelletlub1@gmail.com';  // הטופס "תחזרו אליי" נשלח למייל הזה (FormSubmit)
 var BANK = 'eyJuYW1lIjogIteU16TXldei15zXmdedIC0gMTIiLCAiYnJhbmNoIjogIjc2NiIsICJhY2NvdW50IjogIjI3MzcyNyIsICJob2xkZXIiOiAi16jXl9ecINec15EifQ==';  // פרטי החשבון, מקודדים כדי שלא יופיעו כטקסט גלוי בקוד. לשינוי: לבקש מ-Claude לעדכן.
 var LAUNCH_END = ''; // סוף ההשקה, למשל '2026-12-20T23:59'. כשיש תאריך – מופיע שעון ספירה לאחור.
 
@@ -651,7 +653,7 @@ var FAQ = [
   ['אני עובדת על Mac. זה מתאים?','כן. הקורס נפתח בכל דפדפן, ב-Windows וב-Mac. דף הקיצורים מראה את המקשים לשני סוגי המחשבים.'],
   ['צריך אינטרנט? וכמה זמן יש לי גישה?','לא צריך. מורידים את הקורס פעם אחת למחשב, והוא נשאר שם לתמיד – גם בלי אינטרנט.'],
   ['מה זה קרדיטים, וכמה זה עולה?','ב-Evoto משלמים על שמירה של תמונה ערוכה, לא על העבודה. הפרק הראשון מסביר בדיוק על מה משלמים, ואיזו תוכנית מתאימה לך. ובנוסף – בקורס מקבלים 45 קרדיטים במתנה ו-20% הנחה על חבילה.'],
-  ['יש תמיכה אם אני נתקעת?','בטח, את מוזמנת לכתוב לי למייל <a href="mailto:rl.hayasmin20636@gmail.com">rl.hayasmin20636@gmail.com</a>']
+  ['יש תמיכה אם אני נתקעת?','בטח, את מוזמנת לכתוב לי למייל <a href="mailto:aquarelletlub1@gmail.com">aquarelletlub1@gmail.com</a>']
 ];
 /* ===================== */
 
