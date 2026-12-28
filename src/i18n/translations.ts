@@ -51,7 +51,9 @@ export interface Translations {
     date: string;
     message: string;
     send: string;
-    note: string;
+    sending: string;
+    sent: string;
+    error: string;
     subject: string;
     orDirect: string;
   };

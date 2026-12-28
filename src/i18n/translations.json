@@ -56,7 +56,9 @@
       "date": "Preferred date (optional)",
       "message": "Tell me about your idea",
       "send": "Send",
-      "note": "This opens your email app with the message ready. Just press send.",
+      "sending": "Sending...",
+      "sent": "Thank you! Your message was sent. I will get back to you soon.",
+      "error": "Sorry, the message was not sent. Please try again, or email me directly.",
       "subject": "Photo shoot request",
       "orDirect": "Or contact me directly"
     },
@@ -240,7 +242,9 @@
       "date": "תאריך מועדף (לא חובה)",
       "message": "ספרו לי על הרעיון שלכם",
       "send": "שליחה",
-      "note": "הכפתור פותח את תוכנת המייל שלכם עם ההודעה מוכנה. רק ללחוץ שלח.",
+      "sending": "שולח...",
+      "sent": "תודה! ההודעה נשלחה. אחזור אליכם בהקדם.",
+      "error": "אופס, ההודעה לא נשלחה. נסו שוב, או שלחו לי מייל ישירות.",
       "subject": "בקשה לצילום",
       "orDirect": "או פנו אליי ישירות"
     },

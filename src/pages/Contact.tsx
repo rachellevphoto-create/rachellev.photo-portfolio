@@ -18,21 +18,41 @@ export default function Contact() {
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  // GitHub Pages has no server, so the form opens the visitor's email app
-  // with everything filled in. Nothing is sent to any other service.
-  const onSubmit = (e: FormEvent) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [honey, setHoney] = useState('');
+
+  // GitHub Pages has no server, so the form is sent by FormSubmit (formsubmit.co),
+  // which emails it to EMAIL. The first message ever sent asks to activate the form.
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const lines = [
-      `${t.contact.name}: ${form.name}`,
-      `${t.contact.replyEmail}: ${form.email}`,
-      form.phone ? `${t.contact.phoneField}: ${form.phone}` : null,
-      form.type ? `${t.contact.type}: ${form.type}` : null,
-      form.date ? `${t.contact.date}: ${form.date}` : null,
-      '',
-      form.message,
-    ].filter((l) => l !== null);
+    if (status === 'sending') return;
+    setStatus('sending');
     const subject = `${t.contact.subject}${form.type ? ` – ${form.type}` : ''} – ${form.name}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: 'POST',
+        signal: AbortSignal.timeout(20000),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          [t.contact.name]: form.name,
+          email: form.email,
+          [t.contact.phoneField]: form.phone,
+          [t.contact.type]: form.type,
+          [t.contact.date]: form.date,
+          [t.contact.message]: form.message,
+          _subject: subject,
+          _replyto: form.email,
+          _template: 'table',
+          _honey: honey,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || (data && String(data.success) === 'false')) throw new Error('send failed');
+      setStatus('sent');
+      setForm({ name: '', email: '', phone: '', type: '', date: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
   };
 
   const contactMethods = [
@@ -92,15 +112,32 @@ export default function Contact() {
               {t.contact.message}
               <textarea required rows={5} value={form.message} onChange={set('message')} className={fieldClass} />
             </label>
+            {/* Spam trap: hidden from people, bots fill it in */}
+            <input
+              type="text"
+              name="_honey"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="flex flex-col items-center gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-full bg-coral px-8 py-3 text-sm font-medium uppercase tracking-widest text-white transition-colors hover:bg-coral-light"
+                disabled={status === 'sending'}
+                className="inline-flex items-center gap-2 rounded-full bg-coral px-8 py-3 text-sm font-medium uppercase tracking-widest text-white transition-colors hover:bg-coral-light disabled:cursor-wait disabled:opacity-70"
               >
                 <Send size={16} className="rtl:-scale-x-100" />
-                {t.contact.send}
+                {status === 'sending' ? t.contact.sending : t.contact.send}
               </button>
-              <p className="text-center text-xs text-gray-warm">{t.contact.note}</p>
+              {status === 'sent' && (
+                <p role="status" className="text-center text-sm font-medium text-teal dark:text-teal-light">{t.contact.sent}</p>
+              )}
+              {status === 'error' && (
+                <p role="alert" className="text-center text-sm font-medium text-coral">{t.contact.error}</p>
+              )}
             </div>
           </form>
         </ScrollFadeIn>
